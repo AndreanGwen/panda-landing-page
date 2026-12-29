@@ -1,0 +1,251 @@
+/* ------------------------------------------------------------------ */
+/*  06 · Privacy, FAQ & spec ledger                                    */
+/* ------------------------------------------------------------------ */
+
+.privacy {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  overflow: clip;
+}
+.privacy-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 36% at 10% 76%, rgba(105, 232, 199, 0.07), transparent 70%),
+    radial-gradient(40% 36% at 94% 8%, rgba(77, 108, 255, 0.08), transparent 70%);
+}
+.privacy-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 6vw, 100px);
+  align-items: start;
+}
+.privacy-title {
+  margin-top: 20px;
+}
+.privacy-lead {
+  margin-top: 24px;
+  max-width: 40ch;
+}
+.privacy-points {
+  display: flex;
+  flex-direction: column;
+  margin-top: 34px;
+  max-width: 450px;
+}
+.privacy-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.privacy-points li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.privacy-point-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--mint);
+}
+.privacy-point-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.privacy-points b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  line-height: 1.35;
+}
+.privacy-points small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.privacy-mascot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 34px;
+  max-width: 440px;
+}
+.privacy-mascot-glow {
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  margin-top: -95px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(77, 108, 255, 0.26), transparent 66%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.privacy-mascot img {
+  position: relative;
+  flex: none;
+  width: clamp(128px, 13vw, 176px);
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+  animation: mascotFloat 8.5s ease-in-out infinite;
+  animation-delay: -3s;
+}
+.privacy-mascot p {
+  position: relative;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 24ch;
+}
+.privacy-mascot p .label-mono {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 5px;
+}
+
+.privacy-faq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  color: var(--text-3);
+}
+.privacy-accordion {
+  border-top: 0;
+}
+.privacy-accordion [data-slot="accordion-trigger"] {
+  padding-block: 24px;
+}
+.faq-q {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+}
+.faq-num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+.privacy-accordion [data-slot="accordion-content"] > div {
+  max-width: 56ch;
+  padding-left: 36px;
+  padding-bottom: 26px;
+}
+.faq-a {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* spec ledger -------------------------------------------------------- */
+
+.spec {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(72px, 9vw, 128px);
+}
+.spec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-2);
+}
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(32px, 6vw, 96px);
+}
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.35s ease;
+}
+.spec-row:hover {
+  border-color: var(--line-3);
+}
+.spec-row dt {
+  font-family: var(--font-display);
+  font-weight: 520;
+  font-size: clamp(15px, 1.3vw, 18px);
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+.spec-row dd {
+  margin: 0;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.45;
+  color: var(--text-2);
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .privacy-left {
+    max-width: 660px;
+  }
+  .privacy-mascot {
+    max-width: 460px;
+  }
+}
+@media (max-width: 700px) {
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+  .spec-row {
+    padding-block: 14px;
+    gap: 14px;
+  }
+  .spec-row dt {
+    white-space: normal;
+  }
+  .privacy-accordion [data-slot="accordion-trigger"] {
+    padding-block: 20px;
+    gap: 14px;
+  }
+  .faq-q {
+    gap: 11px;
+  }
+  .privacy-accordion [data-slot="accordion-content"] > div {
+    padding-left: 26px;
+    padding-right: 12px;
+  }
+  .faq-a {
+    font-size: 14.5px;
+  }
+  .privacy-faq-head .label-mono:last-child {
+    display: none;
+  }
+}
