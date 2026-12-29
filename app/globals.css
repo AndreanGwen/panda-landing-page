@@ -12,6 +12,7 @@
 @import "./styles/cta.css";
 @import "./styles/footer.css";
 @import "./styles/dock.css";
+@import "./styles/budget.css";
 
 /* ------------------------------------------------------------------ */
 /*  Panda design tokens — a dark system built for ink, ivory & colour  */
@@ -207,7 +208,8 @@ div[id] {
   scroll-margin-top: 84px;
 }
 #beranda,
-#sehari {
+#sehari,
+#atas {
   scroll-margin-top: 0;
 }
 

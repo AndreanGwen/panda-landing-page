@@ -3,9 +3,12 @@
 /**
  * SectionDock — React Bits' Dock idea, rebuilt for Panda.
  * macOS-style magnification on hover, Radix tooltips, scroll-spy active dot.
- * Desktop only; appears after the hero and steps aside for the footer.
+ * Desktop only; path-aware: on the landing page it lists sections + the
+ * Budget page, on /budget it lists that page's sections + the way back home.
  */
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   motion,
   useMotionValue,
@@ -16,8 +19,14 @@ import {
 import {
   Clock3,
   Hand,
+  House,
   Info,
+  Layers,
   LayoutGrid,
+  ListChecks,
+  Orbit,
+  PiggyBank,
+  Scale,
   ShieldCheck,
   SunMoon,
 } from "lucide-react";
@@ -33,7 +42,7 @@ import { scrollToHash } from "@/lib/smooth";
 import { REPO_URL } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const ITEMS = [
+const HOME_SECTIONS = [
   { id: "tentang", label: "Tentang", Icon: Info },
   { id: "fitur", label: "Fitur", Icon: LayoutGrid },
   { id: "panda-tap", label: "Panda Tap", Icon: Hand },
@@ -42,15 +51,23 @@ const ITEMS = [
   { id: "privasi", label: "Privasi", Icon: ShieldCheck },
 ] as const;
 
-const WATCH_IDS = [...ITEMS.map((item) => item.id), "github"];
+const BUDGET_SECTIONS = [
+  { id: "simulasi", label: "Simulasi", Icon: Orbit },
+  { id: "cara-kerja", label: "Cara kerja", Icon: Layers },
+  { id: "panduan", label: "Panduan", Icon: ListChecks },
+  { id: "aturan", label: "Aturan", Icon: Scale },
+] as const;
+
+const HOME_IDS = [...HOME_SECTIONS.map((item) => item.id), "github"];
+const BUDGET_IDS = BUDGET_SECTIONS.map((item) => item.id);
+const NO_IDS: string[] = [];
 
 type DockItemProps = {
   mouseX: ReturnType<typeof useMotionValue<number>>;
   label: string;
   active?: boolean;
-  external?: boolean;
   href: string;
-  onClick: (event: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  external?: boolean;
   children: React.ReactNode;
 };
 
@@ -58,13 +75,13 @@ function DockItem({
   mouseX,
   label,
   active,
-  external,
   href,
-  onClick,
+  external,
   children,
 }: DockItemProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const isHash = href.startsWith("#");
 
   const distance = useTransform(mouseX, (value) => {
     const bounds = ref.current?.getBoundingClientRect();
@@ -78,6 +95,12 @@ function DockItem({
     damping: 15,
   });
 
+  const linkClass = cn("dock-link", active && "is-active");
+  const onHashClick = (event: React.MouseEvent) => {
+    event.preventDefault();
+    scrollToHash(href);
+  };
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -86,17 +109,36 @@ function DockItem({
             className="dock-tile"
             style={reduce ? undefined : { width: size, height: size }}
           >
-            <a
-              href={href}
-              onClick={(event) => onClick(event, href)}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              aria-label={label}
-              aria-current={active ? "location" : undefined}
-              className={cn("dock-link", active && "is-active")}
-            >
-              {children}
-            </a>
+            {external ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className={linkClass}
+              >
+                {children}
+              </a>
+            ) : isHash ? (
+              <a
+                href={href}
+                onClick={onHashClick}
+                aria-label={label}
+                aria-current={active ? "location" : undefined}
+                className={linkClass}
+              >
+                {children}
+              </a>
+            ) : (
+              <Link
+                href={href}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                className={linkClass}
+              >
+                {children}
+              </Link>
+            )}
           </motion.div>
         </div>
       </TooltipTrigger>
@@ -109,9 +151,14 @@ function DockItem({
 
 export function Dock() {
   const mouseX = useMotionValue(Infinity);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isBudget = pathname === "/budget" || pathname === "/budget/";
   const [shown, setShown] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
-  const active = useActiveSection(WATCH_IDS);
+  const active = useActiveSection(
+    isBudget ? BUDGET_IDS : isHome ? HOME_IDS : NO_IDS
+  );
 
   React.useEffect(() => {
     let raf = 0;
@@ -124,7 +171,7 @@ export function Dock() {
         ? footer.getBoundingClientRect().top < vh - 12
         : false;
       const intro = document.documentElement.classList.contains("intro-on");
-      setShown(!intro && y > vh * 0.72);
+      setShown(!intro && y > vh * (isHome ? 0.72 : 0.35));
       setHidden(nearFooter);
     };
     const onScroll = () => {
@@ -138,16 +185,11 @@ export function Dock() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [isHome, pathname]);
 
-  const onClick = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (!href.startsWith("#")) return;
-    event.preventDefault();
-    scrollToHash(href);
-  };
+  const sections = isBudget ? BUDGET_SECTIONS : HOME_SECTIONS;
+  const sectionHref = (id: string) =>
+    isBudget || isHome ? `#${id}` : `/#${id}`;
 
   return (
     <div
@@ -161,25 +203,40 @@ export function Dock() {
           onMouseMove={(event) => mouseX.set(event.clientX)}
           onMouseLeave={() => mouseX.set(Infinity)}
         >
-          {ITEMS.map(({ id, label, Icon }) => (
+          {sections.map(({ id, label, Icon }) => (
             <DockItem
               key={id}
               mouseX={mouseX}
               label={label}
-              href={`#${id}`}
+              href={sectionHref(id)}
               active={active === id}
-              onClick={onClick}
             >
               <Icon aria-hidden="true" />
             </DockItem>
           ))}
+
           <span className="dock-sep" aria-hidden="true" />
+
+          {isBudget ? (
+            <>
+              <DockItem mouseX={mouseX} label="Beranda" href="/">
+                <House aria-hidden="true" />
+              </DockItem>
+              <DockItem mouseX={mouseX} label="Fitur Panda" href="/#fitur">
+                <LayoutGrid aria-hidden="true" />
+              </DockItem>
+            </>
+          ) : (
+            <DockItem mouseX={mouseX} label="Budget per kategori" href="/budget">
+              <PiggyBank aria-hidden="true" />
+            </DockItem>
+          )}
+
           <DockItem
             mouseX={mouseX}
             label="GitHub"
             href={REPO_URL}
             external
-            onClick={onClick}
           >
             <GithubIcon className="dock-github" />
           </DockItem>

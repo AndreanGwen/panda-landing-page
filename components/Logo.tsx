@@ -1,15 +1,17 @@
 import { cn } from "@/lib/utils";
 
 export function Logo({
+  href = "#beranda",
   className,
   onClick,
 }: {
+  href?: string;
   className?: string;
   onClick?: () => void;
 }) {
   return (
     <a
-      href="#beranda"
+      href={href}
       className={cn("brand", className)}
       aria-label="Panda — kembali ke beranda"
       onClick={onClick}

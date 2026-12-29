@@ -5,6 +5,11 @@ import "@fontsource-variable/jetbrains-mono/index.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { RevealEngine } from "@/components/RevealEngine";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Dock } from "@/components/Dock";
+import { SiteFooter } from "@/components/sections/SiteFooter";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -76,7 +81,7 @@ export const viewport: Viewport = {
  *    no reduced-motion preference) and locks scrolling while it does
  *  - safety net: reveals the page if hydration never happens
  */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(location.hash||sessionStorage.getItem('pandaSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('intro-on');sessionStorage.setItem('pandaSeen','1');window.setTimeout(function(){if(!d.classList.contains('intro-on'))return;d.classList.remove('intro-on');var o=document.querySelector('.intro');if(o){o.classList.add('intro-exit','intro-fast');o.style.pointerEvents='none';}window.dispatchEvent(new CustomEvent('panda:intro-exit'));},6500);}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('pandaSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('intro-on');sessionStorage.setItem('pandaSeen','1');window.setTimeout(function(){if(!d.classList.contains('intro-on'))return;d.classList.remove('intro-on');var o=document.querySelector('.intro');if(o){o.classList.add('intro-exit','intro-fast');o.style.pointerEvents='none';}window.dispatchEvent(new CustomEvent('panda:intro-exit'));},6500);}catch(e){}})();`;
 
 /**
  * Story panels are laid out horizontally and pinned by GSAP on desktop.
@@ -88,7 +93,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className="dark" suppressHydrationWarning>
+    <html lang="id" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
@@ -105,7 +110,12 @@ export default function RootLayout({
         <a className="skip-link" href="#konten">
           Lewati ke konten
         </a>
+        <SmoothScroll />
+        <RevealEngine />
+        <SiteHeader />
         {children}
+        <SiteFooter />
+        <Dock />
       </body>
     </html>
   );

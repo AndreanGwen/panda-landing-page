@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import {
@@ -9,11 +11,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
 import { GitHubButton } from "@/components/GitHubButton";
 import { NAV_ITEMS } from "@/lib/content";
@@ -21,13 +19,18 @@ import { scrollToHash } from "@/lib/smooth";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
-const DESKTOP_LINKS = NAV_ITEMS.slice(0, 5);
+/** The navbar has two camps: landing sections and standalone pages. */
+const SECTION_LINKS = NAV_ITEMS.slice(0, 5);
+const WATCH_IDS = NAV_ITEMS.map((item) => item.id);
+const NO_IDS: string[] = [];
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isBudget = pathname === "/budget" || pathname === "/budget/";
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
-  const active = useActiveSection(SECTION_IDS);
+  const active = useActiveSection(isHome ? WATCH_IDS : NO_IDS);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 160,
@@ -56,41 +59,82 @@ export function SiteHeader() {
         style={{ scaleX: progress }}
         aria-hidden="true"
       />
-      <header className={cn("site-header", scrolled && "is-stuck")}>
+      <header className={cn("site-header", (scrolled || !isHome) && "is-stuck")}>
         <div className="site-header-inner container-x">
-          <Logo />
+          <Logo href={isHome ? "#beranda" : "/"} />
 
-          <NavigationMenu className="site-nav" aria-label="Navigasi utama">
-            <NavigationMenuList className="site-nav-list">
-              {DESKTOP_LINKS.map((item) => (
-                <NavigationMenuItem key={item.id}>
-                  <NavigationMenuLink asChild>
-                    <a
-                      href={`#${item.id}`}
-                      className={cn(
-                        "nav-link",
-                        active === item.id && "is-active"
+          <div className="site-nav">
+            <NavigationMenu className="nav-group" aria-label="Section">
+              <span className="nav-group-label" aria-hidden="true">
+                Section
+              </span>
+              <NavigationMenuList className="site-nav-list">
+                {SECTION_LINKS.map((item) => (
+                  <NavigationMenuItem key={item.id}>
+                    <NavigationMenuLink asChild>
+                      {isHome ? (
+                        <a
+                          href={`#${item.id}`}
+                          className={cn(
+                            "nav-link",
+                            active === item.id && "is-active"
+                          )}
+                          aria-current={
+                            active === item.id ? "location" : undefined
+                          }
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link href={`/#${item.id}`} className="nav-link">
+                          {item.label}
+                        </Link>
                       )}
-                      aria-current={active === item.id ? "location" : undefined}
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            <span className="nav-divider" aria-hidden="true" />
+
+            <NavigationMenu className="nav-group" aria-label="Halaman lain">
+              <span className="nav-group-label" aria-hidden="true">
+                Halaman
+              </span>
+              <NavigationMenuList className="site-nav-list">
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <Link
+                      href="/budget"
+                      className={cn(
+                        "nav-link nav-link--page",
+                        isBudget && "is-active"
+                      )}
+                      aria-current={isBudget ? "page" : undefined}
                     >
-                      {item.label}
-                    </a>
+                      Budget
+                      <span className="nav-new">Baru</span>
+                    </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
 
           <div className="site-header-cta">
-            <GitHubButton
-              variant="ghost"
-              label="GitHub"
-              className="site-gh"
-            />
-            <a className="hdr-demo" href="#panda-tap">
-              <span>Coba demo</span>
-              <ArrowUpRight className="size-4" strokeWidth={2.2} />
-            </a>
+            <GitHubButton variant="ghost" label="GitHub" className="site-gh" />
+            {isHome ? (
+              <a className="hdr-demo" href="#panda-tap">
+                <span>Coba demo</span>
+                <ArrowUpRight className="size-4" strokeWidth={2.2} />
+              </a>
+            ) : (
+              <Link className="hdr-demo" href="/#panda-tap">
+                <span>Coba demo</span>
+                <ArrowUpRight className="size-4" strokeWidth={2.2} />
+              </Link>
+            )}
             <button
               type="button"
               className="hdr-menu"
@@ -108,26 +152,66 @@ export function SiteHeader() {
         <SheetContent side="right" aria-describedby={undefined}>
           <SheetTitle className="sr-only">Menu navigasi Panda</SheetTitle>
           <div className="sheet-top">
-            <Logo onClick={() => setOpen(false)} />
+            <Logo
+              href={isHome ? "#beranda" : "/"}
+              onClick={() => setOpen(false)}
+            />
             <span className="label-mono no-rule">Menu</span>
           </div>
 
           <nav className="sheet-nav" aria-label="Navigasi seluler">
-            {NAV_ITEMS.map((item, i) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={cn("sheet-link", active === item.id && "is-active")}
-                style={{ "--i": i } as React.CSSProperties}
-                onClick={(event) => go(event, item.id)}
-              >
-                <span className="sheet-link-index">
-                  0{i + 1}
-                </span>
-                <span className="sheet-link-label">{item.label}</span>
-                <ArrowUpRight className="size-5" strokeWidth={1.6} />
-              </a>
-            ))}
+            <span className="sheet-group-label">Section</span>
+            {SECTION_LINKS.map((item, i) => {
+              const className = cn(
+                "sheet-link",
+                isHome && active === item.id && "is-active"
+              );
+              const style = { "--i": i } as React.CSSProperties;
+              return isHome ? (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={className}
+                  style={style}
+                  onClick={(event) => go(event, item.id)}
+                >
+                  <span className="sheet-link-index">0{i + 1}</span>
+                  <span className="sheet-link-label">{item.label}</span>
+                  <ArrowUpRight className="size-5" strokeWidth={1.6} />
+                </a>
+              ) : (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  className={className}
+                  style={style}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="sheet-link-index">0{i + 1}</span>
+                  <span className="sheet-link-label">{item.label}</span>
+                  <ArrowUpRight className="size-5" strokeWidth={1.6} />
+                </Link>
+              );
+            })}
+
+            <span className="sheet-group-label sheet-group-label--next">
+              Halaman
+            </span>
+            <Link
+              href="/budget"
+              className={cn(
+                "sheet-link sheet-link--page",
+                isBudget && "is-active"
+              )}
+              style={{ "--i": SECTION_LINKS.length } as React.CSSProperties}
+              aria-current={isBudget ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              <span className="sheet-link-index">01</span>
+              <span className="sheet-link-label">Budget</span>
+              <span className="sheet-new">Baru</span>
+              <ArrowUpRight className="size-5" strokeWidth={1.6} />
+            </Link>
           </nav>
 
           <div className="sheet-foot">
@@ -136,13 +220,23 @@ export function SiteHeader() {
               sumber terbuka.
             </p>
             <div className="sheet-actions">
-              <a
-                href="#panda-tap"
-                className="sheet-cta"
-                onClick={(event) => go(event, "panda-tap")}
-              >
-                Coba demo <ArrowUpRight className="size-4" />
-              </a>
+              {isHome ? (
+                <a
+                  href="#panda-tap"
+                  className="sheet-cta"
+                  onClick={(event) => go(event, "panda-tap")}
+                >
+                  Coba demo <ArrowUpRight className="size-4" />
+                </a>
+              ) : (
+                <Link
+                  href="/#panda-tap"
+                  className="sheet-cta"
+                  onClick={() => setOpen(false)}
+                >
+                  Coba demo <ArrowUpRight className="size-4" />
+                </Link>
+              )}
               <GitHubButton variant="outline" label="View on GitHub" />
             </div>
             <span className="label-mono no-rule sheet-meta">

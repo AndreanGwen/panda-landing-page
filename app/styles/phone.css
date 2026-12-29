@@ -1324,8 +1324,8 @@
   display: grid;
   place-items: center;
   background: rgba(8, 14, 32, 0.34);
-  backdrop-filter: blur(0.4cqw);
   -webkit-backdrop-filter: blur(0.4cqw);
+  backdrop-filter: blur(0.4cqw);
 }
 .s-scan-line {
   position: absolute;

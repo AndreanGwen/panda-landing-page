@@ -1,8 +1,4 @@
-import { RevealEngine } from "@/components/RevealEngine";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { Intro } from "@/components/Intro";
-import { SiteHeader } from "@/components/SiteHeader";
-import { Dock } from "@/components/Dock";
 import { Hero } from "@/components/sections/Hero";
 import { Ticker } from "@/components/sections/Ticker";
 import { About } from "@/components/sections/About";
@@ -13,7 +9,6 @@ import { Tema } from "@/components/sections/Tema";
 import { Privacy } from "@/components/sections/Privacy";
 import { GithubCta } from "@/components/sections/GithubCta";
 import { Closing } from "@/components/sections/Closing";
-import { SiteFooter } from "@/components/sections/SiteFooter";
 import { REPO_URL } from "@/lib/content";
 
 const jsonLd = {
@@ -51,10 +46,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <SmoothScroll />
-      <RevealEngine />
       <Intro />
-      <SiteHeader />
 
       <main id="konten">
         <Hero />
@@ -68,9 +60,6 @@ export default function Page() {
         <GithubCta />
         <Closing />
       </main>
-
-      <SiteFooter />
-      <Dock />
     </>
   );
 }

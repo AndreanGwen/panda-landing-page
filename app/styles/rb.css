@@ -276,8 +276,8 @@
 /* Radix Sheet -------------------------------------------------------- */
 .sheet-overlay {
   background: rgba(3, 4, 6, 0.72);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .sheet-overlay[data-state="open"] {
   animation: sheetFadeIn 0.35s var(--ease-out) both;

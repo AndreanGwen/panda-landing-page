@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import {
   ArrowUpRight,
@@ -419,7 +420,7 @@ export function FeatureBento() {
             <h2 className="h-section bento-title" data-reveal="up">
               Satu aplikasi.
               <br />
-              <em className="serif-it tone-mint">Empat kendali.</em>
+              <em className="serif-it tone-mint">Kendali penuh.</em>
             </h2>
           </div>
           <div
@@ -465,6 +466,39 @@ export function FeatureBento() {
               </SpotlightCard>
             </div>
           ))}
+        </div>
+        <div
+          className="budget-cta-wrap"
+          data-reveal="up"
+          style={{ "--rd": "120ms" } as React.CSSProperties}
+        >
+          <SpotlightCard color="#69e8c7" intensity={0.14} className="budget-cta">
+            <Link className="budget-link" href="/budget">
+              <span className="budget-orbit" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="26" stroke="rgba(105,232,199,.18)" strokeWidth="5" />
+                  <circle cx="32" cy="32" r="26" stroke="#69e8c7" strokeWidth="5" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="35" transform="rotate(-90 32 32)" />
+                  <circle cx="32" cy="32" r="18" stroke="rgba(185,164,255,.18)" strokeWidth="5" />
+                  <circle cx="32" cy="32" r="18" stroke="#b9a4ff" strokeWidth="5" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="55" transform="rotate(-90 32 32)" />
+                  <circle cx="32" cy="32" r="10" stroke="rgba(127,153,255,.2)" strokeWidth="5" />
+                  <circle cx="32" cy="32" r="10" stroke="#7f99ff" strokeWidth="5" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset="30" transform="rotate(-90 32 32)" />
+                </svg>
+              </span>
+              <span className="budget-link-copy">
+                <span className="budget-link-tag">
+                  Halaman baru · Budget per kategori
+                </span>
+                <strong>Berapa lagi yang bisa kamu pakai?</strong>
+                <small>
+                  Atur batas bulanan tiap kategori dan lihat sisanya dari semua
+                  akun—coba simulasi Budget Orbital.
+                </small>
+              </span>
+              <span className="budget-link-go">
+                Coba simulasi <ArrowUpRight aria-hidden="true" />
+              </span>
+            </Link>
+          </SpotlightCard>
         </div>
       </div>
     </section>
