@@ -3,8 +3,9 @@
 /**
  * SectionDock — React Bits' Dock idea, rebuilt for Panda.
  * macOS-style magnification on hover, Radix tooltips, scroll-spy active dot.
- * Desktop only; path-aware: on the landing page it lists sections + the
- * Budget page, on /budget it lists that page's sections + the way back home.
+ * Desktop only; path-aware: on the landing page it lists sections + pages,
+ * on /android it lists Android sections + the way back to iOS, and on /budget
+ * it lists that page's sections + the way back home.
  */
 import * as React from "react";
 import Link from "next/link";
@@ -37,9 +38,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { GithubIcon } from "@/components/icons/GithubIcon";
+import { AppleIcon, AndroidIcon } from "@/components/icons/PlatformIcons";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { scrollToHash } from "@/lib/smooth";
-import { REPO_URL } from "@/lib/content";
+import { ANDROID_URL, REPO_URL } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const HOME_SECTIONS = [
@@ -51,6 +53,14 @@ const HOME_SECTIONS = [
   { id: "privasi", label: "Privasi", Icon: ShieldCheck },
 ] as const;
 
+const ANDROID_SECTIONS = [
+  { id: "tentang", label: "Tentang", Icon: Info },
+  { id: "fitur", label: "Fitur", Icon: LayoutGrid },
+  { id: "panda-tap", label: "Panda Tap", Icon: Hand },
+  { id: "tampilan", label: "Tampilan", Icon: SunMoon },
+  { id: "privasi", label: "Privasi", Icon: ShieldCheck },
+] as const;
+
 const BUDGET_SECTIONS = [
   { id: "simulasi", label: "Simulasi", Icon: Orbit },
   { id: "cara-kerja", label: "Cara kerja", Icon: Layers },
@@ -59,6 +69,7 @@ const BUDGET_SECTIONS = [
 ] as const;
 
 const HOME_IDS = [...HOME_SECTIONS.map((item) => item.id), "github"];
+const ANDROID_IDS = ANDROID_SECTIONS.map((item) => item.id);
 const BUDGET_IDS = BUDGET_SECTIONS.map((item) => item.id);
 const NO_IDS: string[] = [];
 
@@ -154,10 +165,17 @@ export function Dock() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isBudget = pathname === "/budget" || pathname === "/budget/";
+  const isAndroid = pathname === "/android" || pathname === "/android/";
   const [shown, setShown] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
   const active = useActiveSection(
-    isBudget ? BUDGET_IDS : isHome ? HOME_IDS : NO_IDS
+    isBudget
+      ? BUDGET_IDS
+      : isAndroid
+        ? ANDROID_IDS
+        : isHome
+          ? HOME_IDS
+          : NO_IDS
   );
 
   React.useEffect(() => {
@@ -187,9 +205,13 @@ export function Dock() {
     };
   }, [isHome, pathname]);
 
-  const sections = isBudget ? BUDGET_SECTIONS : HOME_SECTIONS;
+  const sections = isAndroid
+    ? ANDROID_SECTIONS
+    : isBudget
+      ? BUDGET_SECTIONS
+      : HOME_SECTIONS;
   const sectionHref = (id: string) =>
-    isBudget || isHome ? `#${id}` : `/#${id}`;
+    isBudget || isHome || isAndroid ? `#${id}` : `/#${id}`;
 
   return (
     <div
@@ -225,11 +247,40 @@ export function Dock() {
               <DockItem mouseX={mouseX} label="Fitur Panda" href="/#fitur">
                 <LayoutGrid aria-hidden="true" />
               </DockItem>
+              <DockItem
+                mouseX={mouseX}
+                label="Panda untuk Android"
+                href={ANDROID_URL}
+              >
+                <AndroidIcon className="dock-platform-icon" />
+              </DockItem>
+            </>
+          ) : isAndroid ? (
+            <>
+              <DockItem mouseX={mouseX} label="Budget" href="/budget">
+                <PiggyBank aria-hidden="true" />
+              </DockItem>
+              <DockItem
+                mouseX={mouseX}
+                label="Panda untuk iPhone (iOS)"
+                href="/"
+              >
+                <AppleIcon className="dock-platform-icon dock-platform-icon--apple" />
+              </DockItem>
             </>
           ) : (
-            <DockItem mouseX={mouseX} label="Budget per kategori" href="/budget">
-              <PiggyBank aria-hidden="true" />
-            </DockItem>
+            <>
+              <DockItem mouseX={mouseX} label="Budget" href="/budget">
+                <PiggyBank aria-hidden="true" />
+              </DockItem>
+              <DockItem
+                mouseX={mouseX}
+                label="Panda untuk Android"
+                href={ANDROID_URL}
+              >
+                <AndroidIcon className="dock-platform-icon" />
+              </DockItem>
+            </>
           )}
 
           <DockItem

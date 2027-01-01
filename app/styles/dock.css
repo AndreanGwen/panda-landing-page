@@ -99,6 +99,15 @@
   height: 18px;
   fill: currentColor;
 }
+.dock-platform-icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.dock-platform-icon--apple {
+  width: 16px;
+  height: 16px;
+}
 .dock-sep {
   width: 1px;
   height: 26px;

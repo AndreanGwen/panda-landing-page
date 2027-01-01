@@ -13,6 +13,8 @@
 @import "./styles/footer.css";
 @import "./styles/dock.css";
 @import "./styles/budget.css";
+@import "./styles/light.css";
+@import "./styles/android.css";
 
 /* ------------------------------------------------------------------ */
 /*  Panda design tokens — a dark system built for ink, ivory & colour  */

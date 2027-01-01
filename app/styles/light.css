@@ -1,0 +1,394 @@
+/* ------------------------------------------------------------------ */
+/*  Light theme — scoped to html.theme-light or any page containing .and-page */
+/*  Palette mirrors Panda Android lightColorScheme + Theme.kt accents   */
+/* ------------------------------------------------------------------ */
+
+:is(html.theme-light, html:has(.and-page)) {
+  --bg: #f2f5fc;
+  --bg-deep: #e9eef8;
+  --bg-raised: #f7f9fe;
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #eef2fb;
+  --ivory: #111a35;
+  --text: #111a35;
+  --text-2: #46536e;
+  --text-3: #5d6982;
+  --line: rgba(17, 26, 53, 0.09);
+  --line-2: rgba(17, 26, 53, 0.15);
+  --line-3: rgba(17, 26, 53, 0.26);
+
+  /* Panda Android light accents (Theme.kt) */
+  --blue: #3554b7;
+  --blue-2: #28469f;
+  --blue-deep: #1c2f78;
+  --mint: #087661;
+  --mint-deep: #065c4c;
+  --coral: #ab432d;
+  --coral-deep: #8a3321;
+  --violet: #7042b7;
+  --violet-deep: #573293;
+  --gold: #8f6100;
+  --bamboo: #3b7a34;
+
+  /* shadcn/ui tokens */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: #ffffff;
+  --card-foreground: var(--text);
+  --popover: #ffffff;
+  --popover-foreground: var(--text);
+  --primary: #111a35;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2fb;
+  --secondary-foreground: var(--text);
+  --muted: #eef2fb;
+  --muted-foreground: var(--text-2);
+  --accent: #e5ebf9;
+  --accent-foreground: var(--text);
+  --destructive: #b3341f;
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: rgba(53, 84, 183, 0.5);
+
+  background: var(--bg);
+  color-scheme: light;
+  scrollbar-color: #b6c1d9 transparent;
+}
+
+:is(html.theme-light, html:has(.and-page)) body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:is(html.theme-light, html:has(.and-page)) body::after {
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+}
+
+:is(html.theme-light, html:has(.and-page)) ::selection {
+  background: #c7efe4;
+  color: #062e27;
+}
+
+:is(html.theme-light, html:has(.and-page)) :focus-visible {
+  outline-color: var(--blue);
+}
+
+:is(html.theme-light, html:has(.and-page)) .skip-link {
+  background: var(--ivory);
+  color: #ffffff;
+}
+
+:is(html.theme-light, html:has(.and-page)) ::-webkit-scrollbar-track {
+  background: #e9eef8;
+}
+:is(html.theme-light, html:has(.and-page)) ::-webkit-scrollbar-thumb {
+  background: #b9c4da;
+  border-color: #e9eef8;
+}
+:is(html.theme-light, html:has(.and-page)) ::-webkit-scrollbar-thumb:hover {
+  background: #9aa9c6;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Brand + header                                                     */
+/* ------------------------------------------------------------------ */
+
+:is(html.theme-light, html:has(.and-page)) .brand {
+  color: var(--ivory);
+}
+:is(html.theme-light, html:has(.and-page)) .brand-chip {
+  box-shadow:
+    0 0 0 1px rgba(17, 26, 53, 0.1),
+    0 8px 18px -8px rgba(31, 52, 110, 0.42);
+}
+
+:is(html.theme-light, html:has(.and-page)) .scroll-progress {
+  background: linear-gradient(90deg, var(--blue), var(--mint) 58%, var(--coral));
+  opacity: 0.9;
+}
+
+:is(html.theme-light, html:has(.and-page)) .site-header.is-stuck .site-header-inner {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(17, 26, 53, 0.1);
+  box-shadow:
+    0 24px 60px -34px rgba(31, 52, 110, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:is(html.theme-light, html:has(.and-page)) .nav-group-label {
+  color: var(--text-3);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-divider {
+  background: rgba(17, 26, 53, 0.14);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link {
+  color: var(--text-2);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link:hover,
+:is(html.theme-light, html:has(.and-page)) .nav-link:focus-visible {
+  color: var(--text);
+  background: rgba(17, 26, 53, 0.055);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link.is-active {
+  color: var(--text);
+  background: rgba(17, 26, 53, 0.075);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link.is-active::after {
+  background: var(--blue);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link--page {
+  border-color: rgba(8, 118, 97, 0.26);
+  background: rgba(8, 118, 97, 0.07);
+  color: #075b4c;
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link--page:hover,
+:is(html.theme-light, html:has(.and-page)) .nav-link--page:focus-visible {
+  color: #053f35;
+  border-color: rgba(8, 118, 97, 0.46);
+  background: rgba(8, 118, 97, 0.12);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link--page.is-active,
+:is(html.theme-light, html:has(.and-page)) .nav-link--page.is-active:hover {
+  color: #ffffff;
+  background: var(--mint);
+  border-color: var(--mint);
+}
+:is(html.theme-light, html:has(.and-page)) .nav-new {
+  background: rgba(8, 118, 97, 0.14);
+  color: #066050;
+}
+:is(html.theme-light, html:has(.and-page)) .nav-link--page.is-active .nav-new {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+:is(html.theme-light, html:has(.and-page)) .hdr-platform {
+  background: #ffffff;
+  border-color: rgba(17, 26, 53, 0.14);
+  color: var(--ivory);
+  box-shadow: 0 8px 20px -14px rgba(31, 52, 110, 0.5);
+}
+:is(html.theme-light, html:has(.and-page)) .hdr-platform:hover {
+  border-color: rgba(53, 84, 183, 0.48);
+  color: var(--blue);
+  background: #ffffff;
+}
+
+:is(html.theme-light, html:has(.and-page)) .hdr-demo {
+  background: var(--ivory);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -14px rgba(17, 26, 53, 0.65);
+}
+:is(html.theme-light, html:has(.and-page)) .hdr-demo:hover {
+  background: #0a1228;
+}
+
+:is(html.theme-light, html:has(.and-page)) .hdr-menu {
+  border-color: rgba(17, 26, 53, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ivory);
+}
+:is(html.theme-light, html:has(.and-page)) .hdr-menu:hover {
+  background: #ffffff;
+  border-color: rgba(17, 26, 53, 0.28);
+}
+
+/* buttons in light */
+:is(html.theme-light, html:has(.and-page)) .gh-btn--ghost {
+  color: var(--text-2);
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--ghost:hover {
+  color: var(--text);
+  background: rgba(17, 26, 53, 0.05);
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--outline {
+  border-color: rgba(17, 26, 53, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ivory);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--outline:hover {
+  border-color: rgba(53, 84, 183, 0.46);
+  background: #ffffff;
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--ivory {
+  color: #ffffff;
+  background: var(--ivory);
+  box-shadow: 0 14px 34px -16px rgba(17, 26, 53, 0.66);
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--ivory:hover {
+  background: #0a1228;
+  box-shadow: 0 18px 40px -16px rgba(17, 26, 53, 0.7);
+}
+:is(html.theme-light, html:has(.and-page)) .gh-btn--icon {
+  border-color: rgba(17, 26, 53, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* mobile sheet */
+:is(html.theme-light, html:has(.and-page)) .sheet-overlay {
+  background: rgba(17, 26, 53, 0.34);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-content {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(53, 84, 183, 0.1), transparent 60%),
+    #f7f9fe;
+  border-left-color: rgba(17, 26, 53, 0.12);
+  box-shadow: -30px 0 80px -34px rgba(17, 26, 53, 0.4);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link {
+  color: var(--ivory);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-new {
+  background: rgba(8, 118, 97, 0.14);
+  color: #066050;
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link--page .sheet-link-label {
+  color: #075b4c;
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link--platform .sheet-link-label {
+  color: var(--ivory);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link--platform:hover .sheet-link-label {
+  color: var(--blue);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link--page.is-active .sheet-link-label {
+  color: var(--mint);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link:hover svg,
+:is(html.theme-light, html:has(.and-page)) .sheet-link.is-active svg {
+  color: var(--mint);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-link.is-active .sheet-link-label {
+  color: var(--mint);
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-cta {
+  color: #ffffff;
+}
+:is(html.theme-light, html:has(.and-page)) .sheet-meta {
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dock + tooltip                                                     */
+/* ------------------------------------------------------------------ */
+
+:is(html.theme-light, html:has(.and-page)) .dock-panel {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(17, 26, 53, 0.12);
+  box-shadow:
+    0 26px 60px -28px rgba(31, 52, 110, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+:is(html.theme-light, html:has(.and-page)) .dock-link {
+  color: var(--text-2);
+  background: rgba(17, 26, 53, 0.045);
+}
+:is(html.theme-light, html:has(.and-page)) .dock-link:hover {
+  color: var(--text);
+  background: rgba(17, 26, 53, 0.08);
+}
+:is(html.theme-light, html:has(.and-page)) .dock-link.is-active {
+  color: #ffffff;
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+:is(html.theme-light, html:has(.and-page)) .dock-link.is-active::after {
+  background: #7ff0d6;
+}
+:is(html.theme-light, html:has(.and-page)) .dock-sep {
+  background: rgba(17, 26, 53, 0.15);
+}
+:is(html.theme-light, html:has(.and-page)) .tooltip-content {
+  background: var(--ivory);
+  color: #ffffff;
+  box-shadow: 0 12px 30px -10px rgba(17, 26, 53, 0.45);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Footer                                                             */
+/* ------------------------------------------------------------------ */
+
+:is(html.theme-light, html:has(.and-page)) .site-footer {
+  background: #e9eef8;
+  border-top-color: rgba(17, 26, 53, 0.08);
+}
+:is(html.theme-light, html:has(.and-page)) .footer-nav a {
+  color: var(--text-2);
+}
+:is(html.theme-light, html:has(.and-page)) .footer-nav a:hover {
+  color: var(--text);
+}
+:is(html.theme-light, html:has(.and-page)) .footer-bottom {
+  color: var(--text-3);
+  border-top-color: rgba(17, 26, 53, 0.1);
+}
+:is(html.theme-light, html:has(.and-page)) .footer-top-link {
+  color: var(--text-2);
+}
+:is(html.theme-light, html:has(.and-page)) .footer-top-link:hover {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ticker + dot grid (shared components used on /android)             */
+/* ------------------------------------------------------------------ */
+
+:is(html.theme-light, html:has(.and-page)) .ticker {
+  background: #e9eef8;
+  border-color: rgba(17, 26, 53, 0.09);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-tilt {
+  background: #ffffff;
+  border-color: rgba(17, 26, 53, 0.08);
+  box-shadow: 0 24px 60px -38px rgba(31, 52, 110, 0.3);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-item {
+  color: var(--text);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-item .is-outline {
+  -webkit-text-stroke: 1px rgba(17, 26, 53, 0.36);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-row--sub {
+  border-top-color: rgba(17, 26, 53, 0.09);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-sub {
+  color: var(--text-2);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-sub i {
+  background: var(--text-3);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-spark {
+  color: var(--coral);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-item:nth-child(3n + 2) .ticker-spark {
+  color: var(--mint);
+}
+:is(html.theme-light, html:has(.and-page)) .ticker-item:nth-child(3n) .ticker-spark {
+  color: var(--blue);
+}
+
+:is(html.theme-light, html:has(.and-page)) .dotgrid {
+  background-image: radial-gradient(
+    circle,
+    rgba(17, 26, 53, 0.2) 1px,
+    transparent 1.4px
+  );
+}
+:is(html.theme-light, html:has(.and-page)) .dotgrid--interactive {
+  background-image: radial-gradient(
+    circle,
+    rgba(53, 84, 183, 0.4) 1px,
+    transparent 1.4px
+  );
+}
+
+/* Badge default variant adapts via tokens, soften the white overlay */
+:is(html.theme-light, html:has(.and-page)) .ahero-badge {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(17, 26, 53, 0.12);
+  color: var(--text-2);
+}

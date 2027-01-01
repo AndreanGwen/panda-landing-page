@@ -10,6 +10,7 @@ import { RevealEngine } from "@/components/RevealEngine";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Dock } from "@/components/Dock";
 import { SiteFooter } from "@/components/sections/SiteFooter";
+import { ThemeSync } from "@/components/ThemeSync";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -81,7 +82,7 @@ export const viewport: Viewport = {
  *    no reduced-motion preference) and locks scrolling while it does
  *  - safety net: reveals the page if hydration never happens
  */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('pandaSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('intro-on');sessionStorage.setItem('pandaSeen','1');window.setTimeout(function(){if(!d.classList.contains('intro-on'))return;d.classList.remove('intro-on');var o=document.querySelector('.intro');if(o){o.classList.add('intro-exit','intro-fast');o.style.pointerEvents='none';}window.dispatchEvent(new CustomEvent('panda:intro-exit'));},6500);}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;if(location.pathname.indexOf('/android')===0)d.classList.add('theme-light');d.classList.add('js');if(location.pathname!=='/'||location.hash||sessionStorage.getItem('pandaSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('intro-on');sessionStorage.setItem('pandaSeen','1');window.setTimeout(function(){if(!d.classList.contains('intro-on'))return;d.classList.remove('intro-on');var o=document.querySelector('.intro');if(o){o.classList.add('intro-exit','intro-fast');o.style.pointerEvents='none';}window.dispatchEvent(new CustomEvent('panda:intro-exit'));},6500);}catch(e){}})();`;
 
 /**
  * Story panels are laid out horizontally and pinned by GSAP on desktop.
@@ -112,6 +113,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <RevealEngine />
+        <ThemeSync />
         <SiteHeader />
         {children}
         <SiteFooter />

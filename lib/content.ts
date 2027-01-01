@@ -1,6 +1,13 @@
 export const REPO_URL = "https://github.com/AndreanGwen/panda-ios-finance-app";
 export const REPO_CLONE_URL = `${REPO_URL}.git`;
 
+export const ANDROID_URL = "/android/";
+export const APK_URL =
+  "https://drive.google.com/drive/folders/10CVN5sO2c0pPpvwA31yRXHiOcZTohQbm?usp=sharing";
+export const APK_VERSION = "1.0.1";
+export const APK_SHA256 =
+  "e3cb595535feab3d8204aa32aef778a59a417bc8ee7aee211fa99aa77d55f3c4";
+
 export type NavItem = { id: string; label: string; short: string };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -9,6 +16,14 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "panda-tap", label: "Panda Tap", short: "Panda Tap" },
   { id: "sehari", label: "Sehari", short: "Sehari" },
   { id: "tema", label: "Tampilan", short: "Tampilan" },
+  { id: "privasi", label: "Privasi", short: "Privasi" },
+];
+
+export const ANDROID_NAV_ITEMS: NavItem[] = [
+  { id: "tentang", label: "Tentang", short: "Tentang" },
+  { id: "fitur", label: "Fitur", short: "Fitur" },
+  { id: "panda-tap", label: "Panda Tap", short: "Panda Tap" },
+  { id: "tampilan", label: "Tampilan", short: "Tampilan" },
   { id: "privasi", label: "Privasi", short: "Privasi" },
 ];
 
@@ -193,4 +208,113 @@ export const STORY = [
     chips: ["Alokasi virtual", "Saldo bebas", "Perayaan target"],
     screen: "goal" as const,
   },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Panda Android — facts from /android README, Theme.kt & manifest    */
+/* ------------------------------------------------------------------ */
+
+export const ANDROID_STATS = [
+  {
+    value: 0,
+    prefix: "",
+    suffix: "",
+    label: "Izin internet diminta",
+    note: "INTERNET dan ACCESS_NETWORK_STATE dihapus dari manifest.",
+  },
+  {
+    value: 0,
+    prefix: "",
+    suffix: "",
+    label: "Login yang diperlukan",
+    note: "Buka aplikasi, tambah akun pertama, langsung catat.",
+  },
+  {
+    value: 100,
+    prefix: "",
+    suffix: "%",
+    label: "Data tersimpan lokal",
+    note: "Room di perangkat—tanpa server, tanpa cloud.",
+  },
+];
+
+export const ANDROID_PRINCIPLES = [
+  "Tanpa izin internet",
+  "Tanpa login",
+  "Tanpa iklan",
+  "Tanpa langganan",
+];
+
+export const ANDROID_TICKER_ITEMS = [
+  "Pengaturan Cepat",
+  "Panda Tap 2.0",
+  "Quick Menu Prisma",
+  "Budget Orbital",
+  "Backup .pandabackup",
+  "Ekspor CSV",
+  "Navigasi Kaca",
+  "Room",
+];
+
+export const ANDROID_TICKER_SUB = [
+  "Lokal di Android",
+  "Android 10+",
+  "ML Kit di perangkat",
+  "Tanpa izin internet",
+  "Kotlin · Compose",
+  "Sumber terbuka",
+];
+
+export const ANDROID_PERMISSIONS = [
+  {
+    name: "INTERNET",
+    state: "Dihapus",
+    note: "Tidak ada koneksi jaringan untuk aplikasi.",
+  },
+  {
+    name: "ACCESS_NETWORK_STATE",
+    state: "Dihapus",
+    note: "Panda tidak memantau status jaringanmu.",
+  },
+  {
+    name: "Akses seluruh galeri",
+    state: "Tidak diminta",
+    note: "Gambar bukti dipilih satu per satu.",
+  },
+];
+
+export const ANDROID_FAQS = [
+  {
+    q: "Apakah Panda Android butuh koneksi internet?",
+    a: "Tidak untuk mencatat. Manifest Android menghapus izin INTERNET dan ACCESS_NETWORK_STATE, dan ML Kit Latin sudah dibundel di APK. Semua data keuangan tersimpan lokal di Room pada perangkatmu.",
+  },
+  {
+    q: "Bagaimana Panda Tap bekerja di Android?",
+    a: "Tampilkan bukti pembayaran, ambil screenshot lalu pilih Bagikan → Panda—atau ketuk tombol Panda Tap di panel Pengaturan Cepat. Panda membaca satu gambar lewat MediaProjection, segera menghentikan proyeksi, lalu memproses OCR di perangkat. Draft tetap harus kamu periksa dan konfirmasi di Inbox.",
+  },
+  {
+    q: "Kenapa tidak ada ketuk belakang seperti di iPhone?",
+    a: "Panda Android tidak memakai pemicu ketuk belakang lintas perangkat. Jika perangkatmu menyediakan ketuk belakang untuk screenshot, bagikan screenshot tersebut ke Panda—atau gunakan tombol Pengaturan Cepat setiap kali bukti pembayaran tampil.",
+  },
+  {
+    q: "Apakah backup Android kompatibel dengan iPhone?",
+    a: "Ya. Backup memakai arsip .pandabackup v1 yang sama: PBKDF2-HMAC-SHA256 600.000 iterasi dengan normalisasi NFC serta AES-256-GCM, dengan batas 64 MiB. Simpan kata sandimu terpisah karena Panda tidak menyimpannya.",
+  },
+  {
+    q: "Apakah Panda Android gratis dan sumber terbuka?",
+    a: "Kode sumbernya ada di GitHub dan APK rilis 1.0.1 dibagikan lewat Google Drive. Di dalam aplikasi tidak ada akun, iklan, atau langganan. Panda dan Panda Dev punya database terpisah, jadi pindahkan data lewat backup .pandabackup.",
+  },
+];
+
+export const ANDROID_SPEC_ROWS = [
+  { k: "Versi", v: "Panda Android 1.0.1 · versionCode 10" },
+  { k: "Sistem", v: "Android 10 atau lebih baru · minSdk 29" },
+  { k: "Teknologi", v: "Kotlin · Jetpack Compose · Room" },
+  { k: "Penyimpanan", v: "Lokal di perangkat · Room" },
+  { k: "Internet", v: "Tanpa izin INTERNET di manifest" },
+  { k: "Panda Tap", v: "Pengaturan Cepat · Bagikan → Panda · ML Kit Latin" },
+  { k: "Backup", v: "Arsip .pandabackup v1 · kompatibel iOS" },
+  { k: "Laporan", v: "Ekspor transaksi.csv & ringkasan.csv" },
+  { k: "Rilis", v: "APK universal ±44,3 MB · dioptimalkan R8" },
+  { k: "Harga", v: "Gratis · sumber terbuka" },
 ];

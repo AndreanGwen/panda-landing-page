@@ -14,7 +14,12 @@ import {
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
 import { GitHubButton } from "@/components/GitHubButton";
-import { NAV_ITEMS } from "@/lib/content";
+import { AppleIcon, AndroidIcon } from "@/components/icons/PlatformIcons";
+import {
+  ANDROID_NAV_ITEMS,
+  ANDROID_URL,
+  NAV_ITEMS,
+} from "@/lib/content";
 import { scrollToHash } from "@/lib/smooth";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
@@ -22,15 +27,20 @@ import { cn } from "@/lib/utils";
 /** The navbar has two camps: landing sections and standalone pages. */
 const SECTION_LINKS = NAV_ITEMS.slice(0, 5);
 const WATCH_IDS = NAV_ITEMS.map((item) => item.id);
+const ANDROID_WATCH_IDS = ANDROID_NAV_ITEMS.map((item) => item.id);
 const NO_IDS: string[] = [];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isBudget = pathname === "/budget" || pathname === "/budget/";
+  const isAndroid = pathname === "/android" || pathname === "/android/";
+  const inPage = isHome || isAndroid;
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
-  const active = useActiveSection(isHome ? WATCH_IDS : NO_IDS);
+  const active = useActiveSection(
+    isAndroid ? ANDROID_WATCH_IDS : isHome ? WATCH_IDS : NO_IDS
+  );
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 160,
@@ -52,6 +62,9 @@ export function SiteHeader() {
     window.setTimeout(() => scrollToHash(`#${id}`), 380);
   };
 
+  const sectionLinks = isAndroid ? ANDROID_NAV_ITEMS : SECTION_LINKS;
+  const logoHref = inPage ? "#beranda" : "/";
+
   return (
     <>
       <motion.span
@@ -61,7 +74,7 @@ export function SiteHeader() {
       />
       <header className={cn("site-header", (scrolled || !isHome) && "is-stuck")}>
         <div className="site-header-inner container-x">
-          <Logo href={isHome ? "#beranda" : "/"} />
+          <Logo href={logoHref} />
 
           <div className="site-nav">
             <NavigationMenu className="nav-group" aria-label="Section">
@@ -69,10 +82,10 @@ export function SiteHeader() {
                 Section
               </span>
               <NavigationMenuList className="site-nav-list">
-                {SECTION_LINKS.map((item) => (
+                {sectionLinks.map((item) => (
                   <NavigationMenuItem key={item.id}>
                     <NavigationMenuLink asChild>
-                      {isHome ? (
+                      {inPage ? (
                         <a
                           href={`#${item.id}`}
                           className={cn(
@@ -124,7 +137,23 @@ export function SiteHeader() {
 
           <div className="site-header-cta">
             <GitHubButton variant="ghost" label="GitHub" className="site-gh" />
-            {isHome ? (
+            <Link
+              href={isAndroid ? "/" : ANDROID_URL}
+              className="hdr-platform"
+              aria-label={
+                isAndroid
+                  ? "iOS — kembali ke Panda untuk iPhone"
+                  : "Android — buka halaman Panda untuk Android"
+              }
+            >
+              {isAndroid ? (
+                <AppleIcon className="hdr-platform-icon" />
+              ) : (
+                <AndroidIcon className="hdr-platform-icon" />
+              )}
+              <span>{isAndroid ? "iOS" : "Android"}</span>
+            </Link>
+            {inPage ? (
               <a className="hdr-demo" href="#panda-tap">
                 <span>Coba demo</span>
                 <ArrowUpRight className="size-4" strokeWidth={2.2} />
@@ -152,22 +181,19 @@ export function SiteHeader() {
         <SheetContent side="right" aria-describedby={undefined}>
           <SheetTitle className="sr-only">Menu navigasi Panda</SheetTitle>
           <div className="sheet-top">
-            <Logo
-              href={isHome ? "#beranda" : "/"}
-              onClick={() => setOpen(false)}
-            />
+            <Logo href={logoHref} onClick={() => setOpen(false)} />
             <span className="label-mono no-rule">Menu</span>
           </div>
 
           <nav className="sheet-nav" aria-label="Navigasi seluler">
             <span className="sheet-group-label">Section</span>
-            {SECTION_LINKS.map((item, i) => {
+            {sectionLinks.map((item, i) => {
               const className = cn(
                 "sheet-link",
-                isHome && active === item.id && "is-active"
+                inPage && active === item.id && "is-active"
               );
               const style = { "--i": i } as React.CSSProperties;
-              return isHome ? (
+              return inPage ? (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
@@ -203,7 +229,7 @@ export function SiteHeader() {
                 "sheet-link sheet-link--page",
                 isBudget && "is-active"
               )}
-              style={{ "--i": SECTION_LINKS.length } as React.CSSProperties}
+              style={{ "--i": sectionLinks.length } as React.CSSProperties}
               aria-current={isBudget ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
@@ -212,15 +238,34 @@ export function SiteHeader() {
               <span className="sheet-new">Baru</span>
               <ArrowUpRight className="size-5" strokeWidth={1.6} />
             </Link>
+            <Link
+              href={isAndroid ? "/" : ANDROID_URL}
+              className="sheet-link sheet-link--page sheet-link--platform"
+              style={
+                { "--i": sectionLinks.length + 1 } as React.CSSProperties
+              }
+              onClick={() => setOpen(false)}
+            >
+              <span className="sheet-link-index">02</span>
+              <span className="sheet-link-label">
+                {isAndroid ? "iOS" : "Android"}
+              </span>
+              {isAndroid ? (
+                <AppleIcon className="size-5" />
+              ) : (
+                <AndroidIcon className="size-5" />
+              )}
+            </Link>
           </nav>
 
           <div className="sheet-foot">
             <p>
-              Aplikasi keuangan pribadi untuk iPhone. Lokal, privat, dan
-              sumber terbuka.
+              {isAndroid
+                ? "Aplikasi keuangan pribadi untuk Android. Lokal, privat, tanpa izin internet."
+                : "Aplikasi keuangan pribadi untuk iPhone. Lokal, privat, dan sumber terbuka."}
             </p>
             <div className="sheet-actions">
-              {isHome ? (
+              {inPage ? (
                 <a
                   href="#panda-tap"
                   className="sheet-cta"
@@ -240,7 +285,7 @@ export function SiteHeader() {
               <GitHubButton variant="outline" label="View on GitHub" />
             </div>
             <span className="label-mono no-rule sheet-meta">
-              Untuk iPhone · iOS 17+
+              {isAndroid ? "Untuk Android · 10+" : "Untuk iPhone · iOS 17+"}
             </span>
           </div>
         </SheetContent>

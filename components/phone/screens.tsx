@@ -5,7 +5,9 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   CalendarDays,
+  Car,
   Check,
+  ChevronLeft,
   ChevronRight,
   Coffee,
   Eye,
@@ -15,6 +17,7 @@ import {
   History,
   House,
   Inbox,
+  Pencil,
   Plus,
   Repeat,
   RotateCcw,
@@ -24,6 +27,8 @@ import {
   Smartphone,
   Target,
   TrainFront,
+  Utensils,
+  Wallet,
   Wifi,
   X,
 } from "lucide-react";
@@ -579,7 +584,217 @@ export function GoalScreen() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  05 · Panda Tap / Inbox                                             */
+/*  05 · Budget (orbital) — matches design/Panda-Budget-Light.png      */
+/* ------------------------------------------------------------------ */
+
+function BudgetOrbitalSvg() {
+  const ticks = Array.from({ length: 60 }, (_, i) => {
+    const angle = (i / 60) * Math.PI * 2;
+    const r1 = 96;
+    const r2 = i % 5 === 0 ? 90.5 : 93;
+    return {
+      x1: (100 + Math.cos(angle) * r1).toFixed(2),
+      y1: (100 + Math.sin(angle) * r1).toFixed(2),
+      x2: (100 + Math.cos(angle) * r2).toFixed(2),
+      y2: (100 + Math.sin(angle) * r2).toFixed(2),
+    };
+  });
+  const raw = React.useId();
+  const id = raw.replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={`bo-mint-${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#9ff0dd" />
+          <stop offset="0.55" stopColor="#2bd2b0" />
+          <stop offset="1" stopColor="#0b9c82" />
+        </linearGradient>
+        <linearGradient id={`bo-violet-${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#e6dcff" />
+          <stop offset="0.55" stopColor="#b195f5" />
+          <stop offset="1" stopColor="#7042b7" />
+        </linearGradient>
+        <linearGradient id={`bo-coral-${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#ffd7da" />
+          <stop offset="0.55" stopColor="#ff97a3" />
+          <stop offset="1" stopColor="#f26b7a" />
+        </linearGradient>
+      </defs>
+      <g stroke="rgba(17,26,53,0.2)" strokeWidth="0.5" strokeLinecap="round">
+        {ticks.map((t, i) => (
+          <line key={i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} />
+        ))}
+      </g>
+      <g transform="rotate(-90 100 100)">
+        <circle cx="100" cy="100" r="78" stroke="rgba(20,190,160,0.18)" strokeWidth="7.5" />
+        <circle
+          cx="100"
+          cy="100"
+          r="78"
+          stroke={`url(#bo-mint-${id})`}
+          strokeWidth="7.5"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset="38"
+        />
+        <circle cx="100" cy="100" r="64" stroke="rgba(112,66,183,0.14)" strokeWidth="7" />
+        <circle
+          cx="100"
+          cy="100"
+          r="64"
+          stroke={`url(#bo-violet-${id})`}
+          strokeWidth="7"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset="55"
+        />
+        <circle cx="100" cy="100" r="50" stroke="rgba(242,107,122,0.16)" strokeWidth="6.5" />
+        <circle
+          cx="100"
+          cy="100"
+          r="50"
+          stroke={`url(#bo-coral-${id})`}
+          strokeWidth="6.5"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset="0"
+        />
+      </g>
+      <circle cx="52.4" cy="157.6" r="3.4" fill="#ffffff" stroke="#17c3a4" strokeWidth="2" />
+      <circle cx="146.8" cy="50.9" r="3" fill="#ffffff" stroke="#8e6ae0" strokeWidth="1.9" />
+      <circle cx="100" cy="50" r="2.6" fill="#ffffff" stroke="#f27e8b" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+type BudgetRow = {
+  name: string;
+  detail: string;
+  pct: string;
+  tone: "mint" | "violet" | "coral";
+  Icon: typeof Utensils;
+  on?: boolean;
+  over?: boolean;
+};
+
+const BUDGET_ROWS: BudgetRow[] = [
+  {
+    name: "Makanan",
+    detail: "Rp155.000 dari Rp250.000",
+    pct: "62%",
+    tone: "mint",
+    Icon: Utensils,
+    on: true,
+  },
+  {
+    name: "Transportasi",
+    detail: "Rp90.000 dari Rp200.000",
+    pct: "45%",
+    tone: "violet",
+    Icon: Car,
+  },
+  {
+    name: "Belanja",
+    detail: "Lewat Rp18.000",
+    pct: "112%",
+    tone: "coral",
+    Icon: ShoppingBag,
+    over: true,
+  },
+];
+
+export function BudgetScreen() {
+  return (
+    <div className="s-page s-page--budget">
+      <StatusBar />
+      <div className="s-bud-head">
+        <h4>Budget</h4>
+        <span className="s-bud-all">
+          <Wallet /> Semua akun
+        </span>
+        <span className="s-bud-reset">
+          <RotateCcw />
+        </span>
+      </div>
+
+      <div className="s-bud-month">
+        <ChevronLeft />
+        <b>Desember 2026</b>
+        <ChevronRight />
+      </div>
+
+      <div className="s-bud-orbit">
+        <div className="s-bud-orbit-ring">
+          <BudgetOrbitalSvg />
+        </div>
+        <div className="s-bud-orbit-center">
+          <span className="s-bud-orbit-cat">
+            <Utensils /> Makanan
+          </span>
+          <strong>Rp95.000</strong>
+          <small>Sisa anggaran</small>
+          <b>62% terpakai</b>
+        </div>
+      </div>
+
+      <div className="s-bud-split">
+        <div>
+          <span>Terpakai</span>
+          <b>Rp155.000</b>
+        </div>
+        <div>
+          <span>Batas bulanan</span>
+          <b>Rp250.000</b>
+        </div>
+      </div>
+
+      <div className="s-bud-cat-head">
+        <b>Kategori</b>
+        <span>
+          <Pencil /> Atur batas
+        </span>
+      </div>
+
+      <div className="s-bud-cats">
+        {BUDGET_ROWS.map((row) => (
+          <div
+            key={row.name}
+            className={cn(
+              "s-bud-cat",
+              `s-bud-cat--${row.tone}`,
+              row.on && "is-on",
+              row.over && "is-over"
+            )}
+          >
+            <span className="s-bud-cat-icon">
+              <row.Icon />
+            </span>
+            <span className="s-bud-cat-main">
+              <b>{row.name}</b>
+              <small>{row.detail}</small>
+            </span>
+            <strong>{row.pct}</strong>
+          </div>
+        ))}
+      </div>
+
+      <div className="s-bud-actions">
+        <span className="s-bud-btn s-bud-btn--dark">
+          <Plus /> Catat
+        </span>
+        <span className="s-bud-btn">
+          <Hand /> Panda Tap
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  06 · Panda Tap / Inbox                                             */
 /* ------------------------------------------------------------------ */
 
 export type InboxMode = "receipt" | "scanning" | "draft" | "done" | "cancelled";
@@ -587,6 +802,7 @@ export type InboxMode = "receipt" | "scanning" | "draft" | "done" | "cancelled";
 type InboxScreenProps = {
   mode?: InboxMode;
   interactive?: boolean;
+  platform?: "ios" | "android";
   onConfirm?: () => void;
   onCancel?: () => void;
   onReset?: () => void;
@@ -595,6 +811,7 @@ type InboxScreenProps = {
 export function InboxScreen({
   mode = "draft",
   interactive = false,
+  platform = "ios",
   onConfirm,
   onCancel,
   onReset,
@@ -652,7 +869,11 @@ export function InboxScreen({
           </span>
           <span>
             <b>Pindai dengan Panda Tap</b>
-            <small>Ketuk dua kali di belakang iPhone saat bukti ini tampil.</small>
+            <small>
+              {platform === "android"
+                ? "Buka Pengaturan Cepat lalu ketuk Panda Tap—atau Bagikan → Panda."
+                : "Ketuk dua kali di belakang iPhone saat bukti ini tampil."}
+            </small>
           </span>
         </div>
 
@@ -792,8 +1013,9 @@ export function InboxScreen({
         <span>
           <b>Panduan Panda Tap</b>
           <small>
-            Atur Pintasan sekali di iPhone. Setelah itu, cukup ketuk dua kali di
-            belakang iPhone setiap kali bukti pembayaran tampil.
+            {platform === "android"
+              ? "Atur Panda Tap di Pengaturan → Panda Tap. Setelah itu, ketuk tombolnya di Pengaturan Cepat atau bagikan screenshot bukti ke Panda."
+              : "Atur Pintasan sekali di iPhone. Setelah itu, cukup ketuk dua kali di belakang iPhone setiap kali bukti pembayaran tampil."}
           </small>
         </span>
       </div>
